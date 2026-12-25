@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三国谋定天下 · 配将攻略手册</title>
+<style>
+:root{--ink:#172b40;--muted:#64758a;--line:#dce4eb;--green:#086a5c;--night:#0c1829;--paper:#f7f9fb;--width:292px}
+*{box-sizing:border-box}
+body{margin:0;display:grid;height:100vh;height:100dvh;grid-template-columns:var(--width) 1fr;overflow:hidden;color:var(--ink);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+h1,p,ul{margin:0}ul{padding:0;list-style:none}button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{padding:0;border:0;background:transparent}
+[hidden]{display:none!important}svg{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #49baa3;outline-offset:-2px}
+aside{display:flex;flex-direction:column;background:var(--paper);border-right:1px solid var(--line);min-height:0;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:23px 19px 20px}
+.seal{display:grid;place-items:center;width:36px;height:38px;background:#ae3028;color:white;font:700 23px SimSun,serif;border-radius:7px}
+h1{font:700 18px/1.4 SimSun,serif}.brand p{font-size:12px;color:var(--muted);letter-spacing:.13em}
+#close{margin-left:auto;display:none;padding:6px}
+nav{padding:0 12px 20px}
+.season{display:flex;align-items:center;gap:9px;background:var(--night);color:#f8fafc;padding:12px;border-radius:9px;margin:0 1px 20px}
+.season strong{font:700 15px Georgia,serif;color:#f3c67e}.season small{margin-left:auto;color:#b7c9d5}
+.caption{margin:0 11px 9px;color:var(--muted);font-size:12px;letter-spacing:.12em}
+details{padding:4px 0 9px}summary{display:flex;align-items:center;gap:9px;list-style:none;font-weight:650;padding:7px 10px;cursor:pointer;border-radius:7px}
+summary::-webkit-details-marker{display:none}summary svg{width:15px}details[open] summary svg{transform:rotate(90deg)}
+summary small{margin-left:auto;font-weight:400;color:var(--muted)}
+ul{border-left:1px solid #d2dbe4;margin:3px 0 0 17px;padding-left:8px}
+nav a{display:flex;align-items:center;gap:8px;position:relative;padding:10px 9px;border-radius:6px;font-size:13px;color:#394e65}
+nav a svg{width:16px}summary:hover,nav a:hover,header :is(button,a):hover{background:#e7edf2}
+nav a[aria-current=page]{background:#dff2eb;color:var(--green);font-weight:650}
+nav a[aria-current=page]:before{content:"";position:absolute;left:-10px;width:3px;height:22px;background:var(--green);border-radius:3px}
+footer{margin:auto 18px 0;padding:15px 5px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer a{color:var(--green);display:inline-flex;align-items:center;gap:5px;margin-bottom:5px}footer svg{width:14px}
+main{display:flex;min-width:0;min-height:0;flex-direction:column}
+header{min-height:50px;display:flex;align-items:center;gap:9px;padding:6px 14px 6px 10px;border-bottom:1px solid var(--line);background:white}
+header a,header button{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;white-space:nowrap;font-size:13px}
+#toggle{color:var(--green)}#current{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#current:before{content:"";border-left:1px solid var(--line);margin-right:15px}#original{color:var(--muted)}
+iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#f4f6f9}
+body.collapsed{grid-template-columns:1fr}body.collapsed aside{display:none}#shade{display:none}
+@media(max-width:850px){
+ body{grid-template-columns:1fr}aside{display:none}body.open aside{display:flex;position:fixed;z-index:3;inset:0 auto 0 0;width:min(88vw,300px);box-shadow:4px 0 25px #0e223833}
+ body.open #shade{display:block;position:fixed;inset:0;z-index:2;background:#0c18296b}
+ #close{display:flex}header{padding:5px 7px;gap:4px;min-height:45px}#current:before{margin-right:9px}#original span{display:none}
+}
+.filters{padding:0 14px 10px}
+.filters select,.filters input{display:block;border:1px solid var(--line);border-radius:7px;padding:8px 9px;width:100%;margin-bottom:8px;background:white;color:var(--ink);font:inherit;font-size:13px}
+.caption{display:flex;justify-content:space-between;margin:2px 4px 0}
+#clear{color:var(--green)}#empty{margin:0 16px;color:var(--muted)}
+.season{margin:0 0 6px;padding:8px 11px}
+.season strong{font:650 14px system-ui;color:#f5d49c}
+section+section{margin-top:12px}
+nav a small{font-size:10px;margin-left:auto;color:#566a7e}
+nav a svg{flex:none}nav a{padding:8px 6px}
+#current{text-overflow:ellipsis}
+@media(max-width:850px){.filters input,.filters select{font-size:16px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><symbol id="book" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-10 10M9 5H4v15h15v-5"/></symbol></svg>
+<button id="shade" aria-label="收起目录" tabindex="-1"></button>
+<aside id="sidebar" aria-label="攻略目录">
+<div class="brand"><span class="seal">谋</span><div><h1>三国谋定天下</h1><p>配将攻略手册</p></div><button id="close" aria-label="收起目录"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="filters">
+  <select id="volume" aria-label="选择分卷"><option value="">全部赛季与常规环境</option></select>
+  <input id="query" type="search" placeholder="搜武将、报告、版本" aria-label="搜索目录">
+  <div class="caption"><span id="count" aria-live="polite"></span><button id="clear">重置</button></div>
+</div>
+<nav id="files" aria-label="报告索引"></nav>
+<p id="empty" hidden>没有匹配的报告，试试其他关键词。</p>
+<footer><a href="https://github.com/ruiyayangame/sanmou-guide" target="_blank" rel="noopener">GitHub 文档库 <svg><use href="#external"/></svg></a><p>报告汇总 · 数据民工</p><p>仅供交流娱乐，禁止商用</p></footer>
+</aside>
+<main>
+<header><button id="toggle" aria-controls="sidebar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>目录</button><span id="current" aria-live="polite"></span><a id="original" target="_blank" rel="noopener" title="新窗口打开原文" aria-label="新窗口打开原文"><span>打开原文</span><svg><use href="#external"/></svg></a></header>
+<iframe name="reader" id="reader" title="攻略报告正文" allow="clipboard-write"></iframe>
+</main>
+<script src="catalog.js"></script>
+<script src="reader.js"></script>
+</body></html>
